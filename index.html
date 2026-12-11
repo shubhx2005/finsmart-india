@@ -3,145 +3,286 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-  <link rel="icon" type="image/svg+xml" href="./logo.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinSmart India | Finance Dashboard</title>
+<meta name="theme-color" content="#050b18">
+<title>FinSmart India | Digital Finance Hub</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg">
 <style>
+:root{--bg:#050b18;--panel:#0c1930;--panel2:#10213b;--cyan:#00e5ff;--blue:#477bff;--text:#eaf7ff;--muted:#8ba4c2;--green:#29e6a1;--red:#ff6685}
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#edf7ff;font-family:Arial,sans-serif}
-header{padding:30px 20px;background:linear-gradient(120deg,#102d4b,#087b9b)}
-h1{color:#58e5ff;margin:0;font-size:30px}
-header p{color:#d0f3ff}
-nav{display:flex;gap:12px;overflow:auto;background:#0c1c2e;padding:14px;position:sticky;top:0}
-nav a{color:#6ce7ff;text-decoration:none;white-space:nowrap}
-main{max-width:1000px;margin:auto;padding:18px}
-h2{color:#57dcff}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#10294b 0%,#050b18 48%);color:var(--text);font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #1b3c5a;background:#071326dd;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.brand{font-size:23px;font-weight:900;letter-spacing:.5px}
+.brand span{color:var(--cyan);text-shadow:0 0 15px var(--cyan)}
+.clock{text-align:right;color:var(--cyan);font-size:13px;line-height:1.7}
+nav{display:flex;gap:9px;overflow-x:auto;padding:13px 5%;background:#08162a;border-bottom:1px solid #163653;position:sticky;top:73px;z-index:9}
+nav a{white-space:nowrap;padding:10px 14px;border:1px solid #1c4160;border-radius:20px;color:#b8d9ee;font-size:13px}
+nav a:hover{background:#073b52;color:var(--cyan);border-color:var(--cyan)}
+main{max-width:1150px;margin:auto;padding:25px 18px}
+.hero{padding:38px 25px;border:1px solid #1a526d;border-radius:24px;background:linear-gradient(120deg,#0d2441,#073449 65%,#101e3c);box-shadow:0 0 35px #00d9ff16;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #00e5ff35;border-radius:50%;right:-60px;top:-65px;box-shadow:0 0 0 25px #00e5ff08,0 0 0 55px #00e5ff06}
+.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:11px;font-weight:bold}
+h1{font-size:clamp(30px,6vw,53px);margin:13px 0}
+h1 span{color:var(--cyan);text-shadow:0 0 22px #00dfff70}
+.hero p{color:#bfd5e9;max-width:620px;line-height:1.7}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;background:linear-gradient(100deg,#00d9ed,#477bff);color:#03101e;font-weight:bold;cursor:pointer;margin-top:10px}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.section{margin-top:35px;scroll-margin-top:140px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:16px}
+h2{font-size:23px;margin:0 0 7px}
+.sub{font-size:13px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.card{background:#102239;border:1px solid #254968;border-radius:15px;padding:18px;margin-bottom:16px}
-input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #34536d;background:#091727;color:white}
-button{background:#00b6d5;color:#00141e;font-weight:bold;border:0}
-.result{color:#55e4ff;font-size:20px;font-weight:bold}
-small{color:#a4bfd2}
-footer{text-align:center;padding:25px;color:#8da8bb}
+.card{background:linear-gradient(145deg,#10223d,#0a172b);border:1px solid #1b3b5c;border-radius:17px;padding:19px;box-shadow:0 8px 25px #0002}
+.card h3{margin:0 0 10px;font-size:16px}
+.metric{font-size:27px;font-weight:800;color:var(--cyan);margin:10px 0}
+.muted{color:var(--muted);font-size:12px}
+.icon{font-size:22px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:13px;background:#071326;border:1px solid #284968;border-radius:9px;color:white;margin:7px 0 13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 10px #00e5ff25}
+label{font-size:12px;color:#b7cee2}
+.result{padding:13px;background:#071c2b;border:1px solid #14506a;border-radius:10px;color:var(--cyan);font-weight:bold;margin-top:12px;line-height:1.7;overflow-wrap:anywhere}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:400px;font-size:13px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #203953}
+th{color:var(--cyan)}
+.positive{color:var(--green)}.negative{color:var(--red)}
+.bar{height:9px;border-radius:20px;background:#1a3451;overflow:hidden;margin:8px 0 14px}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:20px}
+.quick{display:flex;flex-wrap:wrap;gap:9px}
+.quick a{border:1px solid #214664;padding:10px 13px;border-radius:9px;color:#bceaff;font-size:13px}
+footer{margin-top:45px;padding:30px 18px;text-align:center;border-top:1px solid #1b3b5c;background:#071326;color:var(--muted);line-height:1.8}
+footer strong{color:var(--cyan)}
+.smallbtn{background:#183650;color:#c8efff;border:1px solid #285778;border-radius:7px;padding:7px 10px;cursor:pointer}
+.empty{color:var(--muted);font-size:13px;padding:15px 0}
 </style>
 </head>
 <body>
+
 <header>
-<h1>⚡ FinSmart India</h1>
-<p>Smart Financial Planning Starts Here</p>
+ <div class="brand">⚡ FinSmart <span>India</span></div>
+ <div class="clock"><div id="clock">Loading...</div><div id="date"></div></div>
 </header>
+
 <nav>
-<a href="#dashboard">Dashboard</a>
-<a href="#emi">EMI</a>
-<a href="#sip">SIP</a>
-<a href="#fd">FD</a>
-<a href="#gst">GST</a>
-<a href="#expenses">Expenses</a>
+ <a href="#home">Home</a><a href="#dashboard">Dashboard</a>
+ <a href="#calculators">Calculators</a><a href="#tracker">Money Tracker</a>
+ <a href="#insights">Insights</a><a href="#about">About</a>
+ <a href="#contact">Contact</a>
 </nav>
+
 <main>
-<section id="dashboard">
-<h2>My Financial Dashboard</h2>
-<div class="grid">
-<div class="card"><small>Total Income</small><h2 id="incomeTotal">₹0</h2></div>
-<div class="card"><small>Total Expenses</small><h2 id="expenseTotal">₹0</h2></div>
-<div class="card"><small>Available Balance</small><h2 id="balance">₹0</h2></div>
-</div>
+<section class="hero" id="home">
+ <div class="eyebrow">YOUR DIGITAL FINANCE COMPANION</div>
+ <h1>Take Control of<br><span>Your Money.</span></h1>
+ <p>Plan smarter, calculate faster and track your financial journey with your personal digital finance dashboard.</p>
+ <a class="btn" href="#dashboard">Explore Dashboard ↗</a>
 </section>
-<section id="emi" class="card">
-<h2>EMI Calculator</h2>
-<input id="loan" type="number" placeholder="Loan amount ₹">
-<input id="rate" type="number" placeholder="Annual interest rate %">
-<input id="months" type="number" placeholder="Duration in months">
-<button onclick="calcEMI()">Calculate EMI</button>
-<p class="result" id="emiResult">Your EMI will appear here</p>
+
+<section class="section" id="dashboard">
+ <div class="section-head"><div><h2>📊 Financial Dashboard</h2><div class="sub">Your personal money overview</div></div></div>
+ <div class="grid">
+  <div class="card"><div class="icon">💰</div><div class="muted">TOTAL INCOME</div><div class="metric" id="incomeTotal">₹0</div></div>
+  <div class="card"><div class="icon">💸</div><div class="muted">TOTAL EXPENSES</div><div class="metric" id="expenseTotal">₹0</div></div>
+  <div class="card"><div class="icon">📈</div><div class="muted">AVAILABLE BALANCE</div><div class="metric" id="balanceTotal">₹0</div></div>
+  <div class="card"><div class="icon">🧾</div><div class="muted">TRANSACTIONS</div><div class="metric" id="transactionCount">0</div></div>
+ </div>
 </section>
-<section id="sip" class="card">
-<h2>SIP Calculator</h2>
-<input id="sipAmount" type="number" placeholder="Monthly investment ₹">
-<input id="sipRate" type="number" placeholder="Expected annual return %">
-<input id="sipYears" type="number" placeholder="Investment years">
-<button onclick="calcSIP()">Calculate SIP</button>
-<p class="result" id="sipResult">Estimated value will appear here</p>
+
+<section class="section" id="calculators">
+ <div class="section-head"><div><h2>🧮 Smart Calculators</h2><div class="sub">Quick financial calculations</div></div></div>
+ <div class="tools">
+  <div class="card">
+   <h3>🏠 EMI Calculator</h3>
+   <label>Loan Amount (₹)</label><input id="loan" type="number" placeholder="e.g. 500000">
+   <label>Annual Interest Rate (%)</label><input id="loanRate" type="number" step="0.1" placeholder="e.g. 9">
+   <label>Loan Duration (Years)</label><input id="loanYears" type="number" placeholder="e.g. 5">
+   <button class="btn" onclick="calcEMI()">Calculate EMI</button>
+   <div class="result" id="emiResult">Your EMI will appear here.</div>
+  </div>
+  <div class="card">
+   <h3>📈 SIP Calculator</h3>
+   <label>Monthly Investment (₹)</label><input id="sip" type="number" placeholder="e.g. 5000">
+   <label>Expected Annual Return (%)</label><input id="sipRate" type="number" step="0.1" placeholder="e.g. 12">
+   <label>Investment Period (Years)</label><input id="sipYears" type="number" placeholder="e.g. 10">
+   <button class="btn" onclick="calcSIP()">Calculate SIP</button>
+   <div class="result" id="sipResult">Your estimated SIP value will appear here.</div>
+  </div>
+  <div class="card">
+   <h3>🏦 FD Calculator</h3>
+   <label>Deposit Amount (₹)</label><input id="fd" type="number" placeholder="e.g. 100000">
+   <label>Annual Interest Rate (%)</label><input id="fdRate" type="number" step="0.1" placeholder="e.g. 7">
+   <label>Duration (Years)</label><input id="fdYears" type="number" placeholder="e.g. 3">
+   <button class="btn" onclick="calcFD()">Calculate FD</button>
+   <div class="result" id="fdResult">Your estimated FD maturity will appear here.</div>
+  </div>
+  <div class="card">
+   <h3>🧾 GST Calculator</h3>
+   <label>Amount Before GST (₹)</label><input id="gstAmount" type="number" placeholder="e.g. 1000">
+   <label>GST Rate</label><select id="gstRate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select>
+   <button class="btn" onclick="calcGST()">Calculate GST</button>
+   <div class="result" id="gstResult">GST breakdown will appear here.</div>
+  </div>
+ </div>
 </section>
-<section id="fd" class="card">
-<h2>FD Calculator</h2>
-<input id="fdAmount" type="number" placeholder="Deposit amount ₹">
-<input id="fdRate" type="number" placeholder="Annual interest rate %">
-<input id="fdYears" type="number" placeholder="Years">
-<button onclick="calcFD()">Calculate FD</button>
-<p class="result" id="fdResult">Maturity amount will appear here</p>
+
+<section class="section" id="tracker">
+ <div class="section-head"><div><h2>💳 Personal Money Tracker</h2><div class="sub">Record income and expenses on this device</div></div></div>
+ <div class="grid">
+  <div class="card">
+   <h3>Add Transaction</h3>
+   <label>Transaction Type</label><select id="type"><option value="income">Income</option><option value="expense">Expense</option></select>
+   <label>Description</label><input id="description" placeholder="e.g. Salary, shopping">
+   <label>Amount (₹)</label><input id="amount" type="number" min="1" placeholder="Enter amount">
+   <label>Date</label><input id="transDate" type="date">
+   <button class="btn" onclick="addTransaction()">+ Add Transaction</button>
+   <div class="result" id="trackerMessage">Your transactions will appear here.</div>
+  </div>
+  <div class="card">
+   <h3>Money Distribution</h3>
+   <div class="muted">Income</div><div class="bar"><span id="incomeBar" style="width:0%"></span></div>
+   <div class="muted">Expenses</div><div class="bar"><span id="expenseBar" style="width:0%;background:linear-gradient(90deg,#ff6685,#ff9a65)"></span></div>
+   <div class="result" id="savingSummary">Add transactions to see your summary.</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>Recent Transactions</h3>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Action</th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+  <button class="smallbtn" onclick="clearTransactions()">Clear All Transactions</button>
+ </div>
 </section>
-<section id="gst" class="card">
-<h2>GST Calculator</h2>
-<input id="gstAmount" type="number" placeholder="Amount ₹">
-<select id="gstRate">
-<option value="5">GST 5%</option>
-<option value="12">GST 12%</option>
-<option value="18">GST 18%</option>
-<option value="28">GST 28%</option>
-</select>
-<button onclick="calcGST()">Calculate GST</button>
-<p class="result" id="gstResult">GST result will appear here</p>
+
+<section class="section" id="insights">
+ <div class="section-head"><div><h2>💡 Financial Insights</h2><div class="sub">Simple tips to manage money better</div></div></div>
+ <div class="grid">
+  <div class="card"><div class="icon">🎯</div><h3>Set a Savings Goal</h3><p class="muted">Try to save a portion of your income regularly and build an emergency fund.</p></div>
+  <div class="card"><div class="icon">📚</div><h3>Learn Before Investing</h3><p class="muted">Understand risk, returns, fees and time horizon before making investment decisions.</p></div>
+  <div class="card"><div class="icon">🛡️</div><h3>Protect Your Money</h3><p class="muted">Use strong passwords, never share OTPs and verify financial messages.</p></div>
+  <div class="card"><div class="icon">📊</div><h3>Track Every Month</h3><p class="muted">Review your spending regularly and plan your next month's budget.</p></div>
+ </div>
 </section>
-<section id="expenses" class="card">
-<h2>Personal Expense Tracker</h2>
-<input id="income" type="number" placeholder="Add income ₹">
-<button onclick="addIncome()">Add Income</button>
-<input id="expenseName" placeholder="Expense name">
-<input id="expenseAmount" type="number" placeholder="Expense amount ₹">
-<button onclick="addExpense()">Add Expense</button>
-<h3>Transaction History</h3>
-<div id="history">No transactions yet.</div>
+
+<section class="section" id="about">
+ <div class="section-head"><div><h2>🌐 About FinSmart India</h2><div class="sub">Making financial tools simple and accessible</div></div></div>
+ <div class="card">
+  <h3>Finance made smarter.</h3>
+  <p class="muted" style="line-height:1.9">FinSmart India is a digital finance platform designed to make everyday financial calculations and money tracking easier. Explore useful calculators, understand your income and expenses, and build better financial habits.</p>
+  <div class="quick"><a href="#calculators">Explore Calculators</a><a href="#tracker">Track Money</a><a href="#contact">Contact</a></div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="section-head"><div><h2>📩 Contact & Feedback</h2><div class="sub">Share your feedback or suggestions</div></div></div>
+ <div class="card">
+  <label>Your Name</label><input id="contactName" placeholder="Enter your name">
+  <label>Your Message</label><textarea id="contactMessage" rows="4" placeholder="Write your feedback or suggestion..."></textarea>
+  <button class="btn" onclick="sendFeedback()">Send Feedback</button>
+  <div class="muted" id="contactStatus">This opens your email app to send the message.</div>
+ </div>
 </section>
 </main>
-<footer>FinSmart India © 2026<br><small>Financial calculations are estimates, not investment advice.</small></footer>
+
+<footer>
+ <strong>⚡ FinSmart India</strong><br>
+ Your Digital Finance Companion<br>
+ <span>Learn • Calculate • Plan • Grow</span><br><br>
+ <small>Calculations are estimates for educational use only. Actual returns, taxes and loan terms may differ. This website does not provide investment advice.</small><br>
+ © <span id="year"></span> FinSmart India. All rights reserved.
+</footer>
+
 <script>
-let transactions=JSON.parse(localStorage.getItem("finTransactions")||"[]");
-const el=id=>document.getElementById(id);
-const money=n=>"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
-function save(){localStorage.setItem("finTransactions",JSON.stringify(transactions));render()}
-function render(){
-let inc=transactions.filter(x=>x.type==="income").reduce((a,x)=>a+x.amount,0);
-let exp=transactions.filter(x=>x.type==="expense").reduce((a,x)=>a+x.amount,0);
-el("incomeTotal").textContent=money(inc);
-el("expenseTotal").textContent=money(exp);
-el("balance").textContent=money(inc-exp);
-el("history").innerHTML=transactions.length?transactions.map((x,i)=>`<p>${x.name} — ${money(x.amount)} (${x.type}) <button onclick="removeItem(${i})">Delete</button></p>`).join(""):"No transactions yet.";
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+function number(id){return Number(document.getElementById(id).value)}
+function clock(){
+ const now=new Date();
+ document.getElementById("clock").textContent=now.toLocaleTimeString("en-IN");
+ document.getElementById("date").textContent=now.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
 }
-function addIncome(){
-let a=Number(el("income").value);
-if(a<=0)return alert("Enter valid income");
-transactions.push({name:"Income",amount:a,type:"income"});
-el("income").value="";save();
-}
-function addExpense(){
-let n=el("expenseName").value.trim(),a=Number(el("expenseAmount").value);
-if(!n||a<=0)return alert("Enter valid details");
-transactions.push({name:n,amount:a,type:"expense"});
-el("expenseName").value="";el("expenseAmount").value="";save();
-}
-function removeItem(i){transactions.splice(i,1);save()}
+setInterval(clock,1000);clock();
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("transDate").value=new Date().toISOString().slice(0,10);
+
 function calcEMI(){
-let p=Number(el("loan").value),r=Number(el("rate").value)/1200,n=Number(el("months").value);
-if(p<=0||n<=0||r<0)return alert("Enter valid details");
-let e=r?p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):p/n;
-el("emiResult").textContent="Monthly EMI: "+money(e);
+ const p=number("loan"),annual=number("loanRate"),years=number("loanYears");
+ if(p<=0||annual<0||years<=0)return alert("Please enter valid loan details.");
+ const r=annual/1200,n=years*12;
+ const emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ document.getElementById("emiResult").innerHTML="Monthly EMI: "+money(emi)+"<br>Total Payment: "+money(emi*n)+"<br>Total Interest: "+money(emi*n-p);
 }
 function calcSIP(){
-let p=Number(el("sipAmount").value),r=Number(el("sipRate").value)/1200,n=Number(el("sipYears").value)*12;
-if(p<=0||n<=0||r<0)return alert("Enter valid details");
-let v=r?p*((Math.pow(1+r,n)-1)/r)*(1+r):p*n;
-el("sipResult").textContent="Estimated value: "+money(v);
+ const p=number("sip"),annual=number("sipRate"),years=number("sipYears");
+ if(p<=0||annual<0||years<=0)return alert("Please enter valid SIP details.");
+ const n=years*12,r=annual/1200;
+ const value=r===0?p*n:p*((Math.pow(1+r,n)-1)/r)*(1+r);
+ document.getElementById("sipResult").innerHTML="Invested Amount: "+money(p*n)+"<br>Estimated Value: "+money(value)+"<br>Estimated Gain: "+money(value-p*n);
 }
 function calcFD(){
-let p=Number(el("fdAmount").value),r=Number(el("fdRate").value)/100,n=Number(el("fdYears").value);
-if(p<=0||n<=0||r<0)return alert("Enter valid details");
-el("fdResult").textContent="Maturity amount: "+money(p*Math.pow(1+r/4,4*n));
+ const p=number("fd"),annual=number("fdRate"),years=number("fdYears");
+ if(p<=0||annual<0||years<=0)return alert("Please enter valid FD details.");
+ const value=p*Math.pow(1+annual/400,4*years);
+ document.getElementById("fdResult").innerHTML="Deposit: "+money(p)+"<br>Estimated Maturity: "+money(value)+"<br>Estimated Interest: "+money(value-p);
 }
 function calcGST(){
-let p=Number(el("gstAmount").value),r=Number(el("gstRate").value);
-if(p<=0)return alert("Enter valid amount");
-el("gstResult").textContent="GST: "+money(p*r/100)+" | Total: "+money(p*(1+r/100));
+ const p=number("gstAmount"),rate=number("gstRate");
+ if(p<=0)return alert("Please enter a valid amount.");
+ const tax=p*rate/100;
+ document.getElementById("gstResult").innerHTML="Base Amount: "+money(p)+"<br>GST Amount: "+money(tax)+"<br>Total Amount: "+money(p+tax)+"<br>CGST: "+money(tax/2)+" | SGST: "+money(tax/2);
+}
+
+let transactions=[];
+try{transactions=JSON.parse(localStorage.getItem("finsmartTransactions")||"[]");if(!Array.isArray(transactions))transactions=[];}catch(e){transactions=[]}
+function save(){localStorage.setItem("finsmartTransactions",JSON.stringify(transactions));render()}
+function addTransaction(){
+ const type=document.getElementById("type").value;
+ const desc=document.getElementById("description").value.trim();
+ const amount=number("amount");
+ const date=document.getElementById("transDate").value;
+ if(!desc||amount<=0||!date)return alert("Please fill all transaction details.");
+ transactions.unshift({id:Date.now(),type,desc,amount,date});
+ document.getElementById("description").value="";
+ document.getElementById("amount").value="";
+ document.getElementById("trackerMessage").textContent="Transaction added successfully!";
+ save();
+}
+function deleteTransaction(id){transactions=transactions.filter(t=>t.id!==id);save()}
+function clearTransactions(){
+ if(!transactions.length)return;
+ if(confirm("Delete all saved transactions?")){transactions=[];save()}
+}
+function render(){
+ const income=transactions.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
+ const expense=transactions.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
+ const balance=income-expense;
+ document.getElementById("incomeTotal").textContent=money(income);
+ document.getElementById("expenseTotal").textContent=money(expense);
+ document.getElementById("balanceTotal").textContent=money(balance);
+ document.getElementById("balanceTotal").style.color=balance<0?"#ff6685":"#00e5ff";
+ document.getElementById("transactionCount").textContent=transactions.length;
+ const total=income+expense;
+ document.getElementById("incomeBar").style.width=total?income/total*100+"%":"0%";
+ document.getElementById("expenseBar").style.width=total?expense/total*100+"%":"0%";
+ document.getElementById("savingSummary").textContent="Net Savings: "+money(balance)+(income?" | Savings Rate: "+(balance/income*100).toFixed(1)+"%":"");
+ const rows=document.getElementById("transactionRows");
+ rows.innerHTML="";
+ if(!transactions.length){rows.innerHTML='<tr><td colspan="5" class="empty">No transactions added yet.</td></tr>';return}
+ transactions.forEach(t=>{
+  const tr=document.createElement("tr");
+  const values=[t.date,t.desc,t.type==="income"?"Income":"Expense",(t.type==="income"?"+":"-")+money(t.amount)];
+  values.forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===3)td.className=t.type==="income"?"positive":"negative";tr.appendChild(td)});
+  const td=document.createElement("td"),btn=document.createElement("button");
+  btn.className="smallbtn";btn.textContent="Delete";btn.onclick=()=>deleteTransaction(t.id);td.appendChild(btn);tr.appendChild(td);rows.appendChild(tr);
+ });
+}
+function sendFeedback(){
+ const name=document.getElementById("contactName").value.trim();
+ const message=document.getElementById("contactMessage").value.trim();
+ if(!name||!message)return alert("Please enter your name and message.");
+ const subject=encodeURIComponent("FinSmart India Feedback");
+ const body=encodeURIComponent("Name: "+name+"\n\nMessage:\n"+message);
+ document.getElementById("contactStatus").textContent="Your email app should open now. Add a recipient email address to send your feedback.";
+ window.location.href="mailto:?subject="+subject+"&body="+body;
 }
 render();
 </script>
