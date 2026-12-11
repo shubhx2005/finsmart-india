@@ -1,490 +1,384 @@
-.clock{
- text-align:center;
- min-width:190px;
- padding:12px 16px;
- border:1px solid #00e5ff;
- border-radius:14px;
- background:linear-gradient(135deg,#061528,#102d48);
- box-shadow:0 0 12px #00e5ff66,inset 0 0 15px #00e5ff22;
-}
-#clock{
- font-family:monospace;
- font-size:clamp(22px,5vw,32px);
- font-weight:900;
- letter-spacing:3px;
- color:#00f5ff;
- text-shadow:0 0 8px #00e5ff,0 0 20px #00e5ff;
-}
-#date{
- margin-top:7px;
- font-size:12px;
- letter-spacing:1.5px;
- color:#b8f7ff;
-}
-.hero{
- box-shadow:0 0 25px #00e5ff22;
-}
-.card{
- box-shadow:0 0 12px #00e5ff12;
- transition:.25s;
-}
-.card:hover{
- transform:translateY(-4px);
- border-color:#00e5ff;
- box-shadow:0 0 20px #00e5ff33;
-}
-</style>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSmart India | Smart Finance Dashboard</title>
 <meta name="theme-color" content="#07111f">
-<title>FinSmart India | Smart Finance Hub</title>
-<link rel="icon" href="./logo.svg">
 <style>
 :root{
---bg:#07111f;--panel:#101f33;--panel2:#162a43;
---text:#edf7ff;--muted:#91a8c0;--accent:#00e5ff;
---green:#36e6a2;--red:#ff6685;--border:#24415d;
+ --bg:#07111f;--panel:#101f33;--panel2:#142943;
+ --text:#eaf5ff;--muted:#8da5bd;--cyan:#00e5ff;
+ --blue:#3478ff;--green:#20e39a;--red:#ff647c;
+ --border:rgba(0,229,255,.18);--shadow:0 12px 35px #0005;
 }
 body.light{
---bg:#edf4fa;--panel:#fff;--panel2:#e5eef7;
---text:#14263a;--muted:#61758b;--accent:#007fba;
---green:#078b58;--red:#d93658;--border:#cbd9e6;
+ --bg:#eef4fb;--panel:#fff;--panel2:#e5effa;
+ --text:#14263b;--muted:#60748a;--border:#cbddeb;
+ --shadow:0 10px 25px #24405b16;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;transition:.2s;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;transition:.25s;
 }
 header{
-padding:17px 5%;display:flex;justify-content:space-between;
-align-items:center;gap:12px;position:sticky;top:0;z-index:10;
-background:var(--panel);border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:20;
+ background:var(--bg);border-bottom:1px solid var(--border);
+ padding:14px 5%;display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;
 }
-.brand{font-size:23px;font-weight:900}
-.brand span{color:var(--accent)}
-.clock{text-align:right;color:var(--accent);font-size:12px}
-nav{
-display:flex;gap:9px;overflow-x:auto;padding:12px 5%;
-background:var(--panel);position:sticky;top:65px;z-index:9;
-border-bottom:1px solid var(--border)
+.logo{font-size:21px;font-weight:900;color:var(--cyan)}
+.logo span{color:var(--text)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a,.navbtn{
+ color:var(--muted);text-decoration:none;font-size:13px;
+ padding:8px 10px;border-radius:8px;
 }
-nav a{
-white-space:nowrap;text-decoration:none;color:var(--text);
-padding:9px 13px;border:1px solid var(--border);
-border-radius:20px;font-size:12px
+nav a:hover,.navbtn:hover{background:var(--panel2);color:var(--cyan)}
+button{
+ cursor:pointer;border:0;border-radius:9px;padding:10px 14px;
+ background:linear-gradient(135deg,var(--cyan),var(--blue));
+ color:#061321;font-weight:700;
 }
-main{max-width:1150px;margin:auto;padding:22px 16px}
-.hero{
-padding:35px 24px;border-radius:22px;
-background:linear-gradient(120deg,#102e4d,#07506a,#15234a);
-border:1px solid #16708a;position:relative;overflow:hidden
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+button.danger{background:#542638;color:#fff}
+.container{width:min(1150px,92%);margin:auto}
+.hero{padding:38px 0 25px}
+.hero h1{font-size:clamp(27px,5vw,46px);margin:0 0 10px}
+.hero h1 span{color:var(--cyan)}
+.muted{color:var(--muted)}
+.clockbox{
+ margin-top:22px;padding:17px;border:1px solid var(--cyan);
+ border-radius:16px;background:linear-gradient(135deg,#061528,#102d48);
+ box-shadow:0 0 25px #00e5ff20;text-align:center;
 }
-.eyebrow{color:#00e5ff;letter-spacing:3px;font-size:11px}
-h1{font-size:clamp(32px,7vw,55px);margin:15px 0}
-h1 span{color:#00e5ff}
-.hero p{color:#d1e6f5;line-height:1.7;max-width:600px}
-.section{margin-top:32px;scroll-margin-top:130px}
-.section-head{margin-bottom:15px}
-h2{font-size:22px;margin:0 0 6px}
-.sub,.muted{color:var(--muted);font-size:12px}
-.grid{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:14px
-}
-.tools{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:14px
-}
+#clock{font-size:clamp(30px,7vw,48px);font-weight:900;
+ color:var(--cyan);letter-spacing:3px;text-shadow:0 0 18px #00e5ff70}
+#date{color:#b7d9ed;margin-top:6px}
+.section{padding:25px 0;scroll-margin-top:85px}
+.section h2{font-size:23px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
 .card{
-background:var(--panel);border:1px solid var(--border);
-border-radius:16px;padding:18px;min-width:0
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:18px;box-shadow:var(--shadow);
 }
-.card h3{font-size:16px;margin:0 0 13px}
-.metric{font-size:27px;font-weight:900;color:var(--accent);margin-top:10px}
-.icon{font-size:23px;margin-bottom:12px}
-label{font-size:12px;color:var(--muted)}
-input,select,textarea{
-width:100%;padding:12px;margin:7px 0 13px;
-border-radius:9px;border:1px solid var(--border);
-background:var(--bg);color:var(--text);outline:none
+.stat{font-size:25px;font-weight:900;margin-top:9px}
+.stat.green{color:var(--green)}
+.stat.red{color:var(--red)}
+.stat.cyan{color:var(--cyan)}
+.card h3{margin:0 0 13px;font-size:17px}
+input,select{
+ width:100%;padding:12px;margin:7px 0 13px;
+ border:1px solid var(--border);border-radius:9px;
+ background:var(--bg);color:var(--text);outline:none;
 }
-button,.btn{
-border:0;border-radius:9px;padding:12px 16px;
-background:linear-gradient(100deg,#00d9ed,#477bff);
-color:#041321;font-weight:bold;cursor:pointer
-}
-button:hover{filter:brightness(1.12)}
+input:focus,select:focus{border-color:var(--cyan)}
+label{font-size:13px;color:var(--muted)}
 .result{
-margin-top:12px;padding:13px;border-radius:9px;
-background:var(--panel2);color:var(--accent);
-line-height:1.7;font-size:13px;overflow-wrap:anywhere
+ padding:12px;background:var(--panel2);border-radius:9px;
+ margin-top:10px;line-height:1.7;overflow-wrap:anywhere;
 }
-.bar{height:9px;background:var(--panel2);border-radius:20px;margin:9px 0 15px}
-.bar span{display:block;height:100%;border-radius:20px;background:var(--accent)}
-table{width:100%;border-collapse:collapse;min-width:430px;font-size:12px}
-td,th{padding:12px;text-align:left;border-bottom:1px solid var(--border)}
-th{color:var(--accent)}
-.table-wrap{overflow-x:auto}
-.positive{color:var(--green)}.negative{color:var(--red)}
-.smallbtn{padding:7px 10px;background:var(--panel2);color:var(--text);border:1px solid var(--border)}
-canvas{width:100%;height:220px;display:block}
-footer{
-margin-top:40px;padding:28px 15px;text-align:center;
-border-top:1px solid var(--border);color:var(--muted);line-height:1.8
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:100px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:11px 7px;border-bottom:1px solid var(--border)}
+th{color:var(--cyan)}
+canvas{width:100%;height:240px;display:block}
+.progress{height:10px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0}
+footer{text-align:center;padding:30px 10px;color:var(--muted);border-top:1px solid var(--border);margin-top:30px}
+.small{font-size:12px;color:var(--muted)}
+.empty{text-align:center;padding:20px;color:var(--muted)}
+.hidden{display:none}
+@media(max-width:600px){
+ header{padding:12px 4%}
+ nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+ nav a{white-space:nowrap}
+ .container{width:92%}
+ .card{padding:15px}
 }
-footer strong{color:var(--accent)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.actions button{font-size:12px}
 </style>
 </head>
 <body>
 
 <header>
- <div class="brand">⚡ FinSmart <span>India</span></div>
- <div style="display:flex;align-items:center;gap:10px">
-  <button class="smallbtn" onclick="toggleTheme()">☀️/🌙</button>
-  <div class="clock"><div id="clock"></div><div id="date"></div></div>
- </div>
+ <div class="logo">FIN<span>SMART</span> INDIA</div>
+ <button class="secondary" onclick="toggleTheme()">☀️ / 🌙</button>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#calculators">Calculators</a>
+  <a href="#tracker">Tracker</a>
+  <a href="#goals">Goals</a>
+  <a href="#analytics">Analytics</a>
+ </nav>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#dashboard">Dashboard</a>
-<a href="#analytics">Analytics</a>
-<a href="#calculators">Calculators</a>
-<a href="#tracker">Tracker</a>
-<a href="#goals">Savings Goals</a>
-<a href="#about">About</a>
-</nav>
-
-<main>
-
+<main class="container">
 <section class="hero" id="home">
- <div class="eyebrow">YOUR PERSONAL DIGITAL FINANCE HUB</div>
+ <p class="muted">YOUR PERSONAL FINANCE CONTROL CENTER</p>
  <h1>Manage Money.<br><span>Build Your Future.</span></h1>
- <p>Track your money, calculate your investments, plan your savings and understand your financial journey — all in one place.</p>
- <a class="btn" href="#dashboard" style="display:inline-block;text-decoration:none">Explore Dashboard →</a>
+ <p class="muted">Track expenses, plan savings and calculate your financial goals — all in one place.</p>
+ <div class="clockbox">
+  <div id="clock">00:00:00</div>
+  <div id="date">Loading date...</div>
+  <div class="small" style="margin-top:8px">INDIA STANDARD TIME • IST</div>
+ </div>
 </section>
 
 <section class="section" id="dashboard">
- <div class="section-head">
-  <h2>📊 Main Dashboard</h2>
-  <div class="sub">Your financial overview</div>
- </div>
+ <h2>📊 Financial Dashboard</h2>
  <div class="grid">
-  <div class="card"><div class="icon">💰</div><div class="muted">TOTAL INCOME</div><div class="metric" id="incomeTotal">₹0</div></div>
-  <div class="card"><div class="icon">💸</div><div class="muted">TOTAL EXPENSES</div><div class="metric" id="expenseTotal">₹0</div></div>
-  <div class="card"><div class="icon">📈</div><div class="muted">NET BALANCE</div><div class="metric" id="balanceTotal">₹0</div></div>
-  <div class="card"><div class="icon">🧾</div><div class="muted">TRANSACTIONS</div><div class="metric" id="transactionCount">0</div></div>
- </div>
- <div class="actions">
-  <button onclick="downloadCSV()">Download CSV</button>
-  <button onclick="printReport()">Download PDF Report</button>
- </div>
-</section>
-
-<section class="section" id="analytics">
- <h2>📉 Money Analytics</h2>
- <div class="sub">Visual overview of your recorded income and expenses</div>
- <div class="grid" style="margin-top:14px">
-  <div class="card">
-   <h3>Income vs Expenses</h3>
-   <canvas id="chart" width="600" height="250"></canvas>
-  </div>
-  <div class="card">
-   <h3>Money Distribution</h3>
-   <div class="muted">Income</div><div class="bar"><span id="incomeBar" style="width:0%"></span></div>
-   <div class="muted">Expenses</div><div class="bar"><span id="expenseBar" style="width:0%;background:var(--red)"></span></div>
-   <div class="result" id="savingSummary">Add transactions to view your savings.</div>
-  </div>
+  <div class="card"><div class="muted">Total Income</div><div class="stat green" id="totalIncome">₹0</div></div>
+  <div class="card"><div class="muted">Total Expenses</div><div class="stat red" id="totalExpense">₹0</div></div>
+  <div class="card"><div class="muted">Available Balance</div><div class="stat cyan" id="balance">₹0</div></div>
+  <div class="card"><div class="muted">Savings Goals</div><div class="stat" id="goalCount">0</div></div>
  </div>
 </section>
 
 <section class="section" id="calculators">
- <h2>🧮 Financial Calculators</h2>
- <div class="sub">Quick calculations for better planning</div>
- <div class="tools" style="margin-top:14px">
-
+ <h2>🧮 Smart Calculators</h2>
+ <div class="grid">
   <div class="card">
    <h3>🏠 EMI Calculator</h3>
-   <label>Loan Amount ₹</label><input id="loan" type="number" placeholder="500000">
-   <label>Annual Interest %</label><input id="loanRate" type="number" placeholder="9">
-   <label>Duration Years</label><input id="loanYears" type="number" placeholder="5">
+   <label>Loan Amount (₹)</label><input id="loan" type="number" placeholder="e.g. 500000">
+   <label>Annual Interest Rate (%)</label><input id="rate" type="number" step="0.1" placeholder="e.g. 9">
+   <label>Time (Years)</label><input id="years" type="number" placeholder="e.g. 5">
    <button onclick="calcEMI()">Calculate EMI</button>
-   <div class="result" id="emiResult">Your result appears here.</div>
+   <div class="result" id="emiResult">Your result will appear here.</div>
   </div>
 
   <div class="card">
    <h3>📈 SIP Calculator</h3>
-   <label>Monthly Investment ₹</label><input id="sip" type="number" placeholder="5000">
-   <label>Expected Annual Return %</label><input id="sipRate" type="number" placeholder="12">
-   <label>Period Years</label><input id="sipYears" type="number" placeholder="10">
+   <label>Monthly Investment (₹)</label><input id="sip" type="number" placeholder="e.g. 2000">
+   <label>Expected Annual Return (%)</label><input id="sipRate" type="number" step="0.1" placeholder="e.g. 12">
+   <label>Time (Years)</label><input id="sipYears" type="number" placeholder="e.g. 10">
    <button onclick="calcSIP()">Calculate SIP</button>
-   <div class="result" id="sipResult">Your result appears here.</div>
+   <div class="result" id="sipResult">Your result will appear here.</div>
   </div>
 
   <div class="card">
    <h3>🏦 FD Calculator</h3>
-   <label>Deposit ₹</label><input id="fd" type="number" placeholder="100000">
-   <label>Annual Interest %</label><input id="fdRate" type="number" placeholder="7">
-   <label>Period Years</label><input id="fdYears" type="number" placeholder="3">
+   <label>Deposit Amount (₹)</label><input id="fd" type="number" placeholder="e.g. 100000">
+   <label>Annual Interest Rate (%)</label><input id="fdRate" type="number" step="0.1" placeholder="e.g. 7">
+   <label>Time (Years)</label><input id="fdYears" type="number" placeholder="e.g. 3">
    <button onclick="calcFD()">Calculate FD</button>
-   <div class="result" id="fdResult">Your result appears here.</div>
+   <div class="result" id="fdResult">Your result will appear here.</div>
   </div>
 
   <div class="card">
    <h3>🧾 GST Calculator</h3>
-   <label>Amount Before GST ₹</label><input id="gstAmount" type="number" placeholder="1000">
+   <label>Amount (₹)</label><input id="gstAmount" type="number" placeholder="e.g. 1000">
    <label>GST Rate</label>
-   <select id="gstRate"><option>5</option><option>12</option><option selected>18</option><option>28</option></select>
+   <select id="gstRate">
+    <option value="5">5%</option><option value="12">12%</option>
+    <option value="18" selected>18%</option><option value="28">28%</option>
+   </select>
    <button onclick="calcGST()">Calculate GST</button>
-   <div class="result" id="gstResult">Your result appears here.</div>
+   <div class="result" id="gstResult">Your result will appear here.</div>
   </div>
-
-  <div class="card">
-   <h3>🏦 Loan Eligibility Estimator</h3>
-   <label>Monthly Income ₹</label><input id="salary" type="number" placeholder="30000">
-   <label>Existing Monthly EMI ₹</label><input id="existingEMI" type="number" placeholder="3000">
-   <label>Interest Rate %</label><input id="eligRate" type="number" value="10">
-   <label>Loan Period Years</label><input id="eligYears" type="number" value="5">
-   <button onclick="calcEligibility()">Estimate Eligibility</button>
-   <div class="result" id="eligResult">Your estimated eligibility appears here.</div>
-  </div>
-
  </div>
+ <p class="small">Calculations are estimates. Actual returns, taxes and loan terms may differ.</p>
 </section>
 
 <section class="section" id="tracker">
- <h2>💳 Personal Money Tracker</h2>
- <div class="sub">Add and manage your daily transactions</div>
- <div class="grid" style="margin-top:14px">
-  <div class="card">
-   <h3>Add Transaction</h3>
-   <label>Type</label>
-   <select id="type"><option value="income">Income</option><option value="expense">Expense</option></select>
-   <label>Description</label><input id="description" placeholder="Salary, shopping, food...">
-   <label>Amount ₹</label><input id="amount" type="number" min="1">
-   <label>Date</label><input id="transDate" type="date">
-   <button onclick="addTransaction()">+ Add Transaction</button>
-   <div class="result" id="trackerMessage">Ready to track your money.</div>
+ <h2>💳 Income & Expense Tracker</h2>
+ <div class="card">
+  <div class="row">
+   <div><label>Transaction Type</label>
+    <select id="type"><option value="income">Income</option><option value="expense">Expense</option></select>
+   </div>
+   <div><label>Amount (₹)</label><input id="amount" type="number" placeholder="Enter amount"></div>
   </div>
-  <div class="card">
-   <h3>Financial Summary</h3>
-   <div class="muted">Income</div><div class="metric" id="summaryIncome">₹0</div>
-   <div class="muted">Expenses</div><div class="metric" id="summaryExpense">₹0</div>
-   <div class="muted">Net Savings</div><div class="metric" id="summarySavings">₹0</div>
-  </div>
+  <label>Description</label><input id="description" placeholder="e.g. Salary, Food, Shopping">
+  <button onclick="addTransaction()">+ Add Transaction</button>
  </div>
- <div class="card" style="margin-top:14px">
-  <h3>Transaction History</h3>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Action</th></tr></thead>
-    <tbody id="transactionRows"></tbody>
-   </table>
+ <div class="card" style="margin-top:15px;overflow-x:auto">
+  <div class="row" style="align-items:center">
+   <h3 style="flex:1">Recent Transactions</h3>
+   <button class="secondary" onclick="clearTransactions()">Clear All</button>
   </div>
-  <button class="smallbtn" onclick="clearTransactions()">Clear All</button>
+  <table>
+   <thead><tr><th>Type</th><th>Description</th><th>Amount</th><th>Action</th></tr></thead>
+   <tbody id="transactionList"></tbody>
+  </table>
+  <div class="empty" id="noTransactions">No transactions added yet.</div>
  </div>
 </section>
 
 <section class="section" id="goals">
- <h2>🎯 Monthly Savings Goal</h2>
- <div class="sub">Set a target and track your progress</div>
- <div class="grid" style="margin-top:14px">
-  <div class="card">
-   <h3>Set Your Goal</h3>
-   <label>Target Amount ₹</label><input id="goalAmount" type="number" placeholder="10000">
-   <button onclick="saveGoal()">Save Goal</button>
-   <div class="result" id="goalMessage">Set your savings target.</div>
+ <h2>🎯 Savings Goals</h2>
+ <div class="card">
+  <label>Goal Name</label><input id="goalName" placeholder="e.g. New Laptop">
+  <div class="row">
+   <div><label>Target Amount (₹)</label><input id="goalTarget" type="number" placeholder="e.g. 50000"></div>
+   <div><label>Saved Amount (₹)</label><input id="goalSaved" type="number" placeholder="e.g. 10000"></div>
   </div>
-  <div class="card">
-   <h3>Your Progress</h3>
-   <div class="metric" id="goalProgress">0%</div>
-   <div class="bar"><span id="goalBar" style="width:0%"></span></div>
-   <div class="muted" id="goalDetails">Add income and expenses to track progress.</div>
-  </div>
+  <button onclick="addGoal()">+ Add Savings Goal</button>
+ </div>
+ <div class="grid" id="goalList" style="margin-top:15px"></div>
+</section>
+
+<section class="section" id="analytics">
+ <h2>📉 Analytics</h2>
+ <div class="card">
+  <h3>Income vs Expenses</h3>
+  <canvas id="chart" width="900" height="280"></canvas>
+  <p class="small">Your current total income and expense comparison.</p>
  </div>
 </section>
 
 <section class="section" id="about">
- <h2>🌐 About FinSmart India</h2>
  <div class="card">
-  <h3>Finance made smarter.</h3>
-  <p class="muted" style="line-height:1.9">
-  FinSmart India is a personal digital finance platform for everyday calculations, money tracking and savings planning. Our goal is to make financial tools simple and accessible.
-  </p>
-  <p class="muted">Learn • Calculate • Track • Plan • Grow</p>
+  <h2>ℹ️ About FinSmart India</h2>
+  <p class="muted">FinSmart India is a personal finance dashboard designed to help you understand your money, track spending and plan your savings.</p>
+  <p class="small">Your transactions and goals are saved in this browser on this device. They are not automatically shared with other users or synced to a cloud account.</p>
  </div>
 </section>
-
-<section class="section" id="feedback">
- <h2>📩 Feedback</h2>
- <div class="card">
-  <label>Your Name</label><input id="contactName" placeholder="Your name">
-  <label>Message</label><textarea id="contactMessage" rows="4" placeholder="Write your feedback"></textarea>
-  <button onclick="sendFeedback()">Send Feedback</button>
-  <p class="muted">Your email app will open to send the message.</p>
- </div>
-</section>
-
 </main>
 
 <footer>
- <strong>⚡ FinSmart India</strong><br>
- Your Digital Finance Companion<br>
- Learn • Calculate • Plan • Grow<br><br>
- <small>Calculations are estimates for educational use only. Actual rates, taxes and loan terms may differ. This website does not provide investment advice. Your tracker data is stored locally in this browser.</small><br>
- © <span id="year"></span> FinSmart India
+ <div class="logo">FINSMART INDIA</div>
+ <p>Smart Money Management Starts Here.</p>
+ <p class="small">© 2026 FinSmart India • Made for smarter financial habits</p>
 </footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
-const num=id=>Number($(id).value);
-const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}};
-let transactions=read("finsmartTransactions",[]);
-let goal=Number(localStorage.getItem("finsmartGoal")||0);
+const $ = id => document.getElementById(id);
+const money = n => "₹" + Number(n || 0).toLocaleString("en-IN",{maximumFractionDigits:2});
+const read = (key, fallback) => {
+ try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+ catch(e) { return fallback; }
+};
+let transactions = read("finsmart_transactions",[]);
+let goals = read("finsmart_goals",[]);
 
-function clock(){
- const d=new Date();
- $("clock").textContent=d.toLocaleTimeString("en-IN");
- $("date").textContent=d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+function save(){
+ localStorage.setItem("finsmart_transactions",JSON.stringify(transactions));
+ localStorage.setItem("finsmart_goals",JSON.stringify(goals));
 }
-setInterval(clock,1000);clock();
-$("year").textContent=new Date().getFullYear();
-$("transDate").value=new Date().toISOString().slice(0,10);
+function updateClock(){
+ const now = new Date();
+ $("clock").textContent = now.toLocaleTimeString("en-IN",{hour12:false});
+ $("date").textContent = now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+setInterval(updateClock,1000);updateClock();
 
 function toggleTheme(){
  document.body.classList.toggle("light");
- localStorage.setItem("finsmartTheme",document.body.classList.contains("light")?"light":"dark");
+ localStorage.setItem("finsmart_theme",document.body.classList.contains("light")?"light":"dark");
+ drawChart();
 }
-if(localStorage.getItem("finsmartTheme")==="light")document.body.classList.add("light");
+if(localStorage.getItem("finsmart_theme")==="light")document.body.classList.add("light");
+
+function val(id){return Number($(id).value);}
+function valid(...values){return values.every(v=>Number.isFinite(v)&&v>0);}
 
 function calcEMI(){
- let p=num("loan"),r=num("loanRate")/1200,n=num("loanYears")*12;
- if(p<=0||n<=0||num("loanRate")<0)return alert("Enter valid loan details");
- let e=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
- $("emiResult").innerHTML="Monthly EMI: "+money(e)+"<br>Total Payment: "+money(e*n)+"<br>Interest: "+money(e*n-p);
+ const p=val("loan"),r=val("rate")/1200,n=val("years")*12;
+ if(!valid(p,n)||!Number.isFinite(r)||r<0){$("emiResult").textContent="Please enter valid positive values.";return;}
+ const emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ $("emiResult").innerHTML="Monthly EMI: <b>"+money(emi)+"</b><br>Total Payment: "+money(emi*n)+"<br>Total Interest: "+money(emi*n-p);
 }
 function calcSIP(){
- let p=num("sip"),r=num("sipRate")/1200,n=num("sipYears")*12;
- if(p<=0||n<=0||num("sipRate")<0)return alert("Enter valid SIP details");
- let v=r===0?p*n:p*((Math.pow(1+r,n)-1)/r)*(1+r);
- $("sipResult").innerHTML="Invested: "+money(p*n)+"<br>Estimated Value: "+money(v)+"<br>Estimated Gain: "+money(v-p*n);
+ const p=val("sip"),r=val("sipRate")/1200,n=val("sipYears")*12;
+ if(!valid(p,n)||!Number.isFinite(r)||r<0){$("sipResult").textContent="Please enter valid positive values.";return;}
+ const total=r===0?p*n:p*((Math.pow(1+r,n)-1)/r)*(1+r);
+ $("sipResult").innerHTML="Estimated Value: <b>"+money(total)+"</b><br>Invested Amount: "+money(p*n)+"<br>Estimated Gain: "+money(total-p*n);
 }
 function calcFD(){
- let p=num("fd"),r=num("fdRate"),y=num("fdYears");
- if(p<=0||y<=0||r<0)return alert("Enter valid FD details");
- let v=p*Math.pow(1+r/400,4*y);
- $("fdResult").innerHTML="Deposit: "+money(p)+"<br>Maturity: "+money(v)+"<br>Interest: "+money(v-p);
+ const p=val("fd"),r=val("fdRate")/100,y=val("fdYears");
+ if(!valid(p,y)||!Number.isFinite(r)||r<0){$("fdResult").textContent="Please enter valid positive values.";return;}
+ const total=p*Math.pow(1+r/4,4*y);
+ $("fdResult").innerHTML="Maturity Amount: <b>"+money(total)+"</b><br>Interest Earned: "+money(total-p);
 }
 function calcGST(){
- let p=num("gstAmount"),r=num("gstRate");
- if(p<=0)return alert("Enter a valid amount");
- let tax=p*r/100;
- $("gstResult").innerHTML="Base: "+money(p)+"<br>GST: "+money(tax)+"<br>Total: "+money(p+tax)+"<br>CGST: "+money(tax/2)+" | SGST: "+money(tax/2);
-}
-function calcEligibility(){
- let income=num("salary"),existing=num("existingEMI");
- let rate=num("eligRate")/1200,months=num("eligYears")*12;
- if(income<=0||existing<0||months<=0||num("eligRate")<0)return alert("Enter valid details");
- let available=Math.max(0,income*.4-existing);
- let loan=rate===0?available*months:available*(1-Math.pow(1+rate,-months))/rate;
- $("eligResult").innerHTML="Estimated affordable EMI: "+money(available)+"<br>Estimated loan amount: "+money(loan)+"<br><small>Illustrative estimate only. Actual lender eligibility may differ.</small>";
+ const p=val("gstAmount"),r=val("gstRate");
+ if(!Number.isFinite(p)||p<=0){$("gstResult").textContent="Enter a valid amount.";return;}
+ const tax=p*r/100;
+ $("gstResult").innerHTML="GST Amount: <b>"+money(tax)+"</b><br>Total with GST: "+money(p+tax)+"<br>Base Amount: "+money(p);
 }
 
-function saveData(){localStorage.setItem("finsmartTransactions",JSON.stringify(transactions));render()}
 function addTransaction(){
- let type=$("type").value,desc=$("description").value.trim();
- let amount=num("amount"),date=$("transDate").value;
- if(!desc||amount<=0||!date)return alert("Fill all details correctly");
- transactions.unshift({id:Date.now(),type,desc,amount,date});
- $("description").value="";$("amount").value="";
- $("trackerMessage").textContent="Transaction added successfully!";
- saveData();
+ const amount=val("amount"),description=$("description").value.trim(),type=$("type").value;
+ if(!valid(amount)||!description){alert("Enter a valid amount and description.");return;}
+ transactions.unshift({id:Date.now()+Math.random(),amount,description,type});
+ save();$("amount").value="";$("description").value="";
+ render();
 }
-function deleteTransaction(id){transactions=transactions.filter(t=>t.id!==id);saveData()}
+function deleteTransaction(id){
+ transactions=transactions.filter(t=>t.id!==id);save();render();
+}
 function clearTransactions(){
- if(confirm("Delete all transactions?")){transactions=[];saveData()}
+ if(!transactions.length)return;
+ if(confirm("Delete all transactions?")){transactions=[];save();render();}
 }
-function totals(){
- let income=transactions.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
- let expense=transactions.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
- return {income,expense,balance:income-expense};
+function addGoal(){
+ const name=$("goalName").value.trim(),target=val("goalTarget"),saved=val("goalSaved");
+ if(!name||!valid(target)||!Number.isFinite(saved)||saved<0){alert("Enter a goal name and valid amounts.");return;}
+ goals.push({id:Date.now()+Math.random(),name,target,saved});
+ save();$("goalName").value="";$("goalTarget").value="";$("goalSaved").value="";
+ render();
+}
+function deleteGoal(id){
+ goals=goals.filter(g=>g.id!==id);save();render();
 }
 function render(){
- let {income,expense,balance}=totals();
- $("incomeTotal").textContent=money(income);
- $("expenseTotal").textContent=money(expense);
- $("balanceTotal").textContent=money(balance);
- $("balanceTotal").style.color=balance<0?"var(--red)":"var(--accent)";
- $("transactionCount").textContent=transactions.length;
- $("summaryIncome").textContent=money(income);
- $("summaryExpense").textContent=money(expense);
- $("summarySavings").textContent=money(balance);
- let total=income+expense;
- $("incomeBar").style.width=total?income/total*100+"%":"0%";
- $("expenseBar").style.width=total?expense/total*100+"%":"0%";
- $("savingSummary").textContent="Net savings: "+money(balance)+(income?" | Savings rate: "+(balance/income*100).toFixed(1)+"%":"");
- let rows=$("transactionRows");rows.innerHTML="";
- if(!transactions.length){
-  rows.innerHTML='<tr><td colspan="5">No transactions added yet.</td></tr>';
- }else{
-  transactions.forEach(t=>{
-   let tr=document.createElement("tr");
-   [t.date,t.desc,t.type,(t.type==="income"?"+":"-")+money(t.amount)].forEach((v,i)=>{
-    let td=document.createElement("td");td.textContent=v;
-    if(i===3)td.className=t.type==="income"?"positive":"negative";
-    tr.appendChild(td);
-   });
-   let td=document.createElement("td"),b=document.createElement("button");
-   b.className="smallbtn";b.textContent="Delete";b.onclick=()=>deleteTransaction(t.id);
-   td.appendChild(b);tr.appendChild(td);rows.appendChild(tr);
-  });
- }
- drawChart(income,expense);
- updateGoal(balance);
+ let income=0,expense=0;
+ transactions.forEach(t=>{if(t.type==="income")income+=t.amount;else expense+=t.amount;});
+ $("totalIncome").textContent=money(income);
+ $("totalExpense").textContent=money(expense);
+ $("balance").textContent=money(income-expense);
+ $("goalCount").textContent=goals.length;
+
+ $("transactionList").innerHTML=transactions.map(t=>`
+ <tr>
+ <td>${t.type==="income"?"🟢 Income":"🔴 Expense"}</td>
+ <td>${escapeHTML(t.description)}</td>
+ <td>${money(t.amount)}</td>
+ <td><button class="danger" onclick="deleteTransaction(${t.id})">×</button></td>
+ </tr>`).join("");
+ $("noTransactions").classList.toggle("hidden",transactions.length>0);
+
+ $("goalList").innerHTML=goals.map(g=>{
+  const percent=Math.min(100,g.saved/g.target*100);
+  return `<div class="card">
+   <h3>${escapeHTML(g.name)}</h3>
+   <b>${money(g.saved)}</b> <span class="muted">of ${money(g.target)}</span>
+   <div class="progress"><div style="width:${percent}%"></div></div>
+   <p class="small">${percent.toFixed(1)}% completed</p>
+   <button class="danger" onclick="deleteGoal(${g.id})">Delete Goal</button>
+  </div>`;
+ }).join("");
+ drawChart();
 }
-function drawChart(income,expense){
- let c=$("chart"),ctx=c.getContext("2d");
- let w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
- let max=Math.max(income,expense,1);
- ctx.font="18px Arial";ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted");
- ctx.fillText("Income",70,25);ctx.fillText("Expenses",350,25);
- let a=income/max*150,b=expense/max*150;
- ctx.fillStyle="#00cfe8";ctx.fillRect(90,55,100,a);
- ctx.fillStyle="#ff6685";ctx.fillRect(370,55,100,b);
- ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--text");
- ctx.font="15px Arial";ctx.fillText(money(income),75,225);ctx.fillText(money(expense),355,225);
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function saveGoal(){
- goal=num("goalAmount");
- if(goal<=0)return alert("Enter a valid savings goal");
- localStorage.setItem("finsmartGoal",goal);
- updateGoal(totals().balance);
- $("goalMessage").textContent="Your savings goal has been saved!";
+function drawChart(){
+ const canvas=$("chart"),ctx=canvas.getContext("2d");
+ const w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);
+ const income=transactions.filter(t=>t.type==="income").reduce((a,t)=>a+t.amount,0);
+ const expense=transactions.filter(t=>t.type==="expense").reduce((a,t)=>a+t.amount,0);
+ const max=Math.max(income,expense,1);
+ const light=document.body.classList.contains("light");
+ ctx.fillStyle=light?"#60748a":"#8da5bd";
+ ctx.font="20px Arial";ctx.textAlign="center";
+ ctx.fillText("Income",w*.3,h-15);ctx.fillText("Expenses",w*.7,h-15);
+ const barMax=h-85;
+ const bh1=income/max*barMax,bh2=expense/max*barMax;
+ ctx.fillStyle="#20e39a";ctx.fillRect(w*.2,h-50-bh1,w*.2,bh1);
+ ctx.fillStyle="#ff647c";ctx.fillRect(w*.6,h-50-bh2,w*.2,bh2);
+ ctx.fillStyle=light?"#14263b":"#eaf5ff";ctx.font="bold 19px Arial";
+ ctx.fillText(money(income),w*.3,h-60-bh1);
+ ctx.fillText(money(expense),w*.7,h-60-bh2);
 }
-function updateGoal(balance){
- if(!goal){$("goalDetails").textContent="Set a savings goal to begin.";return}
- $("goalAmount").value=goal;
- let progress=Math.max(0,Math.min(100,balance/goal*100));
- $("goalProgress").textContent=progress.toFixed(1)+"%";
- $("goalBar").style.width=progress+"%";
- $("goalDetails").textContent=money(Math.max(0,balance))+" saved out of "+money(goal);
-}
-function downloadCSV(){
- let lines=[["Date","Description","Type","Amount"],...transactions.map(t=>[t.date,t.desc,t.type,t.amount])];
- let csv=lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
- let a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
- a.download="finsmart-transactions.csv";a.click();URL.revokeObjectURL(a.href);
-}
-function printReport(){
- let {income,expense,balance}=totals();
- let rows=transactions.map(t=>`<tr><td>${escapeHTML(t.date)}</td><td>${escapeHTML(t.desc)}</td><td>${t.type}</td><td>${money(t.amount)}</td></tr>`).join("");
- let win=window.open("","_blank");
- if(!win)return alert("Allow pop-ups to create your PDF report.");
- win.document.write(`<!DOCTYPE html><html><head><title>FinSmart Report</title><style>body{font-family:Arial;padding:25px;color:#172b40}h1{color:#087eaa}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ccc;padding:9px;text-align:left}.summary{padding:12px;background:#eef7fb;margin:10px 0}</style></head><body><h1>FinSmart India</h1><h2>Personal Finance Report</h2><p>Generated: ${new Date().toLocaleString("en-IN")}</p><div class="summary">Income: ${money(income)}<br>Expenses: ${money(ex
+render();
+window.addEventListener("resize",drawChart);
+</script>
+</body>
+</html>
