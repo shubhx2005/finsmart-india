@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSmart India | Finance Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#edf7ff;font-family:Arial,sans-serif}
+header{padding:30px 20px;background:linear-gradient(120deg,#102d4b,#087b9b)}
+h1{color:#58e5ff;margin:0;font-size:30px}
+header p{color:#d0f3ff}
+nav{display:flex;gap:12px;overflow:auto;background:#0c1c2e;padding:14px;position:sticky;top:0}
+nav a{color:#6ce7ff;text-decoration:none;white-space:nowrap}
+main{max-width:1000px;margin:auto;padding:18px}
+h2{color:#57dcff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:#102239;border:1px solid #254968;border-radius:15px;padding:18px;margin-bottom:16px}
+input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #34536d;background:#091727;color:white}
+button{background:#00b6d5;color:#00141e;font-weight:bold;border:0}
+.result{color:#55e4ff;font-size:20px;font-weight:bold}
+small{color:#a4bfd2}
+footer{text-align:center;padding:25px;color:#8da8bb}
+</style>
+</head>
+<body>
+<header>
+<h1>⚡ FinSmart India</h1>
+<p>Smart Financial Planning Starts Here</p>
+</header>
+<nav>
+<a href="#dashboard">Dashboard</a>
+<a href="#emi">EMI</a>
+<a href="#sip">SIP</a>
+<a href="#fd">FD</a>
+<a href="#gst">GST</a>
+<a href="#expenses">Expenses</a>
+</nav>
+<main>
+<section id="dashboard">
+<h2>My Financial Dashboard</h2>
+<div class="grid">
+<div class="card"><small>Total Income</small><h2 id="incomeTotal">₹0</h2></div>
+<div class="card"><small>Total Expenses</small><h2 id="expenseTotal">₹0</h2></div>
+<div class="card"><small>Available Balance</small><h2 id="balance">₹0</h2></div>
+</div>
+</section>
+<section id="emi" class="card">
+<h2>EMI Calculator</h2>
+<input id="loan" type="number" placeholder="Loan amount ₹">
+<input id="rate" type="number" placeholder="Annual interest rate %">
+<input id="months" type="number" placeholder="Duration in months">
+<button onclick="calcEMI()">Calculate EMI</button>
+<p class="result" id="emiResult">Your EMI will appear here</p>
+</section>
+<section id="sip" class="card">
+<h2>SIP Calculator</h2>
+<input id="sipAmount" type="number" placeholder="Monthly investment ₹">
+<input id="sipRate" type="number" placeholder="Expected annual return %">
+<input id="sipYears" type="number" placeholder="Investment years">
+<button onclick="calcSIP()">Calculate SIP</button>
+<p class="result" id="sipResult">Estimated value will appear here</p>
+</section>
+<section id="fd" class="card">
+<h2>FD Calculator</h2>
+<input id="fdAmount" type="number" placeholder="Deposit amount ₹">
+<input id="fdRate" type="number" placeholder="Annual interest rate %">
+<input id="fdYears" type="number" placeholder="Years">
+<button onclick="calcFD()">Calculate FD</button>
+<p class="result" id="fdResult">Maturity amount will appear here</p>
+</section>
+<section id="gst" class="card">
+<h2>GST Calculator</h2>
+<input id="gstAmount" type="number" placeholder="Amount ₹">
+<select id="gstRate">
+<option value="5">GST 5%</option>
+<option value="12">GST 12%</option>
+<option value="18">GST 18%</option>
+<option value="28">GST 28%</option>
+</select>
+<button onclick="calcGST()">Calculate GST</button>
+<p class="result" id="gstResult">GST result will appear here</p>
+</section>
+<section id="expenses" class="card">
+<h2>Personal Expense Tracker</h2>
+<input id="income" type="number" placeholder="Add income ₹">
+<button onclick="addIncome()">Add Income</button>
+<input id="expenseName" placeholder="Expense name">
+<input id="expenseAmount" type="number" placeholder="Expense amount ₹">
+<button onclick="addExpense()">Add Expense</button>
+<h3>Transaction History</h3>
+<div id="history">No transactions yet.</div>
+</section>
+</main>
+<footer>FinSmart India © 2026<br><small>Financial calculations are estimates, not investment advice.</small></footer>
+<script>
+let transactions=JSON.parse(localStorage.getItem("finTransactions")||"[]");
+const el=id=>document.getElementById(id);
+const money=n=>"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
+function save(){localStorage.setItem("finTransactions",JSON.stringify(transactions));render()}
+function render(){
+let inc=transactions.filter(x=>x.type==="income").reduce((a,x)=>a+x.amount,0);
+let exp=transactions.filter(x=>x.type==="expense").reduce((a,x)=>a+x.amount,0);
+el("incomeTotal").textContent=money(inc);
+el("expenseTotal").textContent=money(exp);
+el("balance").textContent=money(inc-exp);
+el("history").innerHTML=transactions.length?transactions.map((x,i)=>`<p>${x.name} — ${money(x.amount)} (${x.type}) <button onclick="removeItem(${i})">Delete</button></p>`).join(""):"No transactions yet.";
+}
+function addIncome(){
+let a=Number(el("income").value);
+if(a<=0)return alert("Enter valid income");
+transactions.push({name:"Income",amount:a,type:"income"});
+el("income").value="";save();
+}
+function addExpense(){
+let n=el("expenseName").value.trim(),a=Number(el("expenseAmount").value);
+if(!n||a<=0)return alert("Enter valid details");
+transactions.push({name:n,amount:a,type:"expense"});
+el("expenseName").value="";el("expenseAmount").value="";save();
+}
+function removeItem(i){transactions.splice(i,1);save()}
+function calcEMI(){
+let p=Number(el("loan").value),r=Number(el("rate").value)/1200,n=Number(el("months").value);
+if(p<=0||n<=0||r<0)return alert("Enter valid details");
+let e=r?p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):p/n;
+el("emiResult").textContent="Monthly EMI: "+money(e);
+}
+function calcSIP(){
+let p=Number(el("sipAmount").value),r=Number(el("sipRate").value)/1200,n=Number(el("sipYears").value)*12;
+if(p<=0||n<=0||r<0)return alert("Enter valid details");
+let v=r?p*((Math.pow(1+r,n)-1)/r)*(1+r):p*n;
+el("sipResult").textContent="Estimated value: "+money(v);
+}
+function calcFD(){
+let p=Number(el("fdAmount").value),r=Number(el("fdRate").value)/100,n=Number(el("fdYears").value);
+if(p<=0||n<=0||r<0)return alert("Enter valid details");
+el("fdResult").textContent="Maturity amount: "+money(p*Math.pow(1+r/4,4*n));
+}
+function calcGST(){
+let p=Number(el("gstAmount").value),r=Number(el("gstRate").value);
+if(p<=0)return alert("Enter valid amount");
+el("gstResult").textContent="GST: "+money(p*r/100)+" | Total: "+money(p*(1+r/100));
+}
+render();
+</script>
+</body>
+</html>
